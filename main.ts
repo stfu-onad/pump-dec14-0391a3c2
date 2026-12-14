@@ -94,7 +94,7 @@ function decide(s: BotState, b: Batch): OrderInput[] {
     const cost = Number(p.cost_lamports), pnl = cost ? v / cost - 1 : 0, age = slot - n.since;
     let out = !!(t && t.makerSell > 0);
     if (n.kind === 'launch') {
-      if (age >= 12 || pnl >= 0.25 || pnl <= -0.08) out = true;
+      if (age >= 20 || pnl >= 0.4 || pnl <= -0.1) out = true;
       if (t && t.whaleSell > 0.3 * L && pnl < 0.05) out = true;
       if (c && age >= 8 && c.lastBuy === 0 && pnl < 0) out = true;
     } else if (n.kind === 'probe') {
@@ -106,7 +106,7 @@ function decide(s: BotState, b: Batch): OrderInput[] {
     }
     if (out) sellAll(mint);
   }
-  if (entries >= 50) return orders;
+  if (entries >= 55) return orders;
 
   // runners: young liquid curve, strong 40-slot net inflow, many buyers
   let runners = [...pos.values()].filter((n) => n.kind === 'runner').length;
@@ -120,7 +120,7 @@ function decide(s: BotState, b: Batch): OrderInput[] {
     let buySum = 0, sellSum = 0; const who = new Set<string>();
     for (const h of c.hist) { buySum += h.buy; sellSum += h.sell; for (const w of h.who) who.add(w); }
     const net = buySum - sellSum;
-    if (net < 4 * L || who.size < 12) continue;
+    if (net < 2.5 * L || who.size < 8) continue;
     if (sellSum > 0 && buySum / sellSum < 2.5) continue;
     cand.push({ mint, net });
   }
