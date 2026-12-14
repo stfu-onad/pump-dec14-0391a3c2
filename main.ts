@@ -94,7 +94,7 @@ function decide(s: BotState, b: Batch): OrderInput[] {
     const cost = Number(p.cost_lamports), pnl = cost ? v / cost - 1 : 0, age = slot - n.since;
     let out = !!(t && t.makerSell > 0);
     if (n.kind === 'launch') {
-      if (age >= 20 || pnl >= 0.4 || pnl <= -0.1) out = true;
+      if (age >= 12 || pnl >= 0.25 || pnl <= -0.08) out = true;
       if (t && t.whaleSell > 0.3 * L && pnl < 0.05) out = true;
       if (c && age >= 8 && c.lastBuy === 0 && pnl < 0) out = true;
     } else if (n.kind === 'probe') {
@@ -138,8 +138,8 @@ function decide(s: BotState, b: Batch): OrderInput[] {
   for (const [mint, t] of tallies) {
     if (!t.bornHere || tried.has(mint)) continue;
     const curve = s.curves.get(mint); if (!curve || curve.complete) continue;
-    if (t.makerBuy < 0.8 * L || Number(curve.real_quote_reserves) < 1.5 * L) continue;
-    if (t.who.size < 3 || t.sell > 0.1 * t.buy) continue;
+    if (t.makerBuy < 0.4 * L || Number(curve.real_quote_reserves) < 1.0 * L) continue;
+    if (t.who.size < 2 || t.sell > 0.2 * t.buy) continue;
     buy(mint, Number(s.maxBuyLamports(mint)), 'launch');
   }
 
