@@ -106,7 +106,7 @@ function decide(s: BotState, b: Batch): OrderInput[] {
     }
     if (out) sellAll(mint);
   }
-  if (entries >= 55) return orders;
+  if (entries >= 50) return orders;
 
   // runners: young liquid curve, strong 40-slot net inflow, many buyers
   let runners = [...pos.values()].filter((n) => n.kind === 'runner').length;
