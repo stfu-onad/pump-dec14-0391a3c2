@@ -120,7 +120,7 @@ function decide(s: BotState, b: Batch): OrderInput[] {
     let buySum = 0, sellSum = 0; const who = new Set<string>();
     for (const h of c.hist) { buySum += h.buy; sellSum += h.sell; for (const w of h.who) who.add(w); }
     const net = buySum - sellSum;
-    if (net < 2.5 * L || who.size < 8) continue;
+    if (net < 4 * L || who.size < 12) continue;
     if (sellSum > 0 && buySum / sellSum < 2.5) continue;
     cand.push({ mint, net });
   }
