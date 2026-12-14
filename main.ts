@@ -138,8 +138,8 @@ function decide(s: BotState, b: Batch): OrderInput[] {
   for (const [mint, t] of tallies) {
     if (!t.bornHere || tried.has(mint)) continue;
     const curve = s.curves.get(mint); if (!curve || curve.complete) continue;
-    if (t.makerBuy < 0.4 * L || Number(curve.real_quote_reserves) < 1.0 * L) continue;
-    if (t.who.size < 2 || t.sell > 0.2 * t.buy) continue;
+    if (t.makerBuy < 0.8 * L || Number(curve.real_quote_reserves) < 1.5 * L) continue;
+    if (t.who.size < 3 || t.sell > 0.1 * t.buy) continue;
     buy(mint, Number(s.maxBuyLamports(mint)), 'launch');
   }
 
