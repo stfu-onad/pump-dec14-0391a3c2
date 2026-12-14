@@ -106,7 +106,7 @@ function decide(s: BotState, b: Batch): OrderInput[] {
     }
     if (out) sellAll(mint);
   }
-  if (entries >= 40) return orders;
+  if (entries >= 50) return orders;
 
   // runners: young liquid curve, strong 40-slot net inflow, many buyers
   let runners = [...pos.values()].filter((n) => n.kind === 'runner').length;
@@ -130,8 +130,8 @@ function decide(s: BotState, b: Batch): OrderInput[] {
     if (old && old.kind !== 'runner') continue;
     if (!old && runners >= 2) continue;
     const spent = Number(s.positions.get(mint)?.cost_lamports ?? 0n);
-    if (spent >= 0.6 * L) continue;
-    if (buy(mint, Math.min(Number(s.maxBuyLamports(mint)), 0.6 * L - spent), 'runner') && !old) runners++;
+    if (spent >= 0.8 * L) continue;
+    if (buy(mint, Math.min(Number(s.maxBuyLamports(mint)), 0.8 * L - spent), 'runner') && !old) runners++;
   }
 
   // launches: creator conviction in the birth batch, little selling
